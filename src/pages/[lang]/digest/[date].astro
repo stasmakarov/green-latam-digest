@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../../layouts/Layout.astro';
+import ComingSoon from '../../../components/ComingSoon.astro';
+import LangSwitcher from '../../../components/LangSwitcher.astro';
+import { LOCALES, href, t, formatDate, isoDate, type Locale } from '../../../lib/i18n';
+import { getIssue, issueDates, issuesFor, translationsOf } from '../../../lib/issues';
+
+// One page per language x issue date. If <locale>.md does not exist for that date,
+// the same URL serves a "Coming soon" stub; adding the file turns it into the real page.
+export async function getStaticPaths() {
+  const dates = await issueDates();
+  return LOCALES.flatMap((lang) => dates.map((date) => ({ params: { lang, date } })));
+}
+const locale = Astro.params.lang as Locale;
+const date = Astro.params.date as string;
+const ui = t(locale);
+const available = await translationsOf(date);
+const issue = await getIssue(date, locale);
+const path = `digest/${date}/`;
+
+let prev, next;
+if (issue) {
+  const list = await issuesFor(locale); // newest first
+  const idx = list.findIndex((i) => i.data.translationKey === date);
+  next = idx > 0 ? list[idx - 1] : undefined;
+  prev = idx < list.length - 1 ? list[idx + 1] : undefined;
+}
+const stubBack = locale; // every language has a live home page, so the stub links back to it
+---
+{
+  issue ? (
+    <Layout locale={locale} title={issue.data.title} description={issue.data.lead} path={path} available={available}>
+      <article>
+        <div class="issue-hero">
+          <Image src={issue.data.cover} alt="" width={1200} loading="eager" />
+        </div>
+        <div class="issue-meta">
+          <div class="tags">
+            <time datetime={isoDate(issue.data.pubDate)}>{formatDate(issue.data.pubDate, locale)}</time>
+            {issue.data.countries.map((c) => <><span aria-hidden="true">·</span><span>{ui.countries[c]}</span></>)}
+            {issue.data.topics.map((x) => <><span aria-hidden="true">·</span><span>{ui.topics[x].name}</span></>)}
+          </div>
+          <div class="this-page">
+            <span>{ui.issue.thisPage}</span>
+            <LangSwitcher locale={locale} path={path} available={available} small />
+          </div>
+        </div>
+        <h1>{issue.data.title}</h1>
+        <p class="lead-big">{issue.data.lead}</p>
+
+        <div class="section-head"><h2>{ui.issue.items}</h2></div>
+        <ol class="news">
+          {issue.data.items.map((item, n) => (
+            <li>
+              <h3><span class="num">{n + 1}.</span>{item.title}</h3>
+              <p>{item.body}</p>
+              <p class="src">
+                <span>{ui.issue.source}: <a href={item.sourceUrl} rel="noopener" target="_blank">{item.sourceName}</a></span>
+                {(item.topics ?? []).length > 0 && (
+                  <span class="tags">{item.topics!.map((x) => <span class="tag">{ui.topics[x].name}</span>)}</span>
+                )}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <section class="conclusion">
+          <h2>{ui.issue.conclusion}</h2>
+          <p>{issue.data.conclusion}</p>
+        </section>
+
+        <section class="sources">
+          <div class="section-head"><h2>{ui.issue.sources}</h2></div>
+          <ul>
+            {issue.data.items.map((item) => <li><a href={item.sourceUrl} rel="noopener" target="_blank">{item.sourceUrl}</a></li>)}
+          </ul>
+        </section>
+
+        <nav class="pager" aria-label={ui.issue.prev + ' / ' + ui.issue.next}>
+          {prev ? (
+            <a class="prev" href={href(locale, `digest/${prev.data.translationKey}/`)} rel="prev">
+              <span class="dir">← {ui.issue.prev}</span>
+              {prev.data.title} · {formatDate(prev.data.pubDate, locale)}
+            </a>
+          ) : (
+            <span class="none"><span class="dir">← {ui.issue.prev}</span>{ui.issue.noPrev}</span>
+          )}
+          {next ? (
+            <a class="next" href={href(locale, `digest/${next.data.translationKey}/`)} rel="next">
+              <span class="dir">{ui.issue.next} →</span>
+              {next.data.title} · {formatDate(next.data.pubDate, locale)}
+            </a>
+          ) : (
+            <span class="none next"><span class="dir">{ui.issue.next} →</span>{ui.issue.noNext}</span>
+          )}
+        </nav>
+      </article>
+    </Layout>
+  ) : (
+    <Layout locale={locale} title={ui.comingSoon.title} path={path} available={available} noindex>
+      <ComingSoon locale={locale} backLocale={stubBack} />
+    </Layout>
+  )
+}

@@ -1,0 +1,101 @@
+{
+  "langName": "Español",
+  "htmlLang": "es",
+  "siteName": "Green LatAm Digest",
+  "tagline": "Energía y construcción sostenible en América Latina",
+  "metaDescription": "Digest sobre construcción sostenible y energía verde en Paraguay y América Latina.",
+  "nav": {
+    "home": "Inicio",
+    "construccion": "Construcción",
+    "energia": "Energía",
+    "politica": "Política",
+    "paises": "Países",
+    "acerca": "Acerca"
+  },
+  "skip": "Ir al contenido",
+  "langLabel": "Idioma",
+  "menuLabel": "Navegación principal",
+  "filtersLabel": "Temas y países",
+  "topics": {
+    "construccion": {
+      "name": "Construcción",
+      "title": "Construcción y certificación",
+      "desc": "Edificios sostenibles, certificaciones LEED y EDGE y normas nacionales."
+    },
+    "energia": {
+      "name": "Energía",
+      "title": "Energía",
+      "desc": "Energía solar, almacenamiento, redes y generación renovable."
+    },
+    "politica": {
+      "name": "Política",
+      "title": "Política e incentivos",
+      "desc": "Leyes, normas, incentivos y financiamiento para la construcción y la energía verdes."
+    }
+  },
+  "countries": {
+    "paraguay": "Paraguay",
+    "brasil": "Brasil",
+    "argentina": "Argentina",
+    "chile": "Chile",
+    "mexico": "México",
+    "otros": "otros"
+  },
+  "chips": {
+    "topics": "Temas",
+    "countries": "Países",
+    "soon": "próximamente"
+  },
+  "home": {
+    "latest": "Último número",
+    "previous": "Anteriores",
+    "empty": "Aún no hay números publicados.",
+    "emptyBody": "El primer número llegará pronto."
+  },
+  "readMore": "Leer →",
+  "versions": "Versiones",
+  "issueNo": "n.º",
+  "pubDate": "Fecha",
+  "issue": {
+    "items": "Noticias",
+    "conclusion": "Qué significa para Paraguay",
+    "sources": "Fuentes",
+    "source": "Fuente",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "noNext": "aún no hay número más reciente",
+    "noPrev": "este es el primer número",
+    "thisPage": "Esta página"
+  },
+  "section": {
+    "count_one": "número",
+    "count_other": "números",
+    "empty": "Aún no hay números en esta sección.",
+    "emptyBody": "Cuando salga el primer número sobre este tema aparecerá aquí.",
+    "allIssues": "Ver todos los números",
+    "countryTitle": "Paraguay"
+  },
+  "countryPage": {
+    "paraguay": {
+      "title": "Paraguay",
+      "desc": "Todos los números con noticias de Paraguay."
+    }
+  },
+  "comingSoon": {
+    "title": "Coming soon · Próximamente",
+    "body": "Esta página aún no está disponible en este idioma.",
+    "back": "Volver al inicio en español"
+  },
+  "about": {
+    "title": "Acerca de Green LatAm Digest",
+    "p1": "Green LatAm Digest es un digest sobre construcción sostenible y energía verde en Paraguay y en América Latina. Cada número reúne cinco noticias con su fuente y una conclusión breve.",
+    "p2": "Cobertura: toda América Latina, con Paraguay primero. Las secciones son temas (construcción y certificación, energía, política e incentivos); los países funcionan como etiquetas.",
+    "p3": "Idiomas: español (por defecto), ruso, inglés y portugués. El selector de idioma abre la misma página en otro idioma.",
+    "p4": "Todas las noticias enlazan a su fuente original. Los resúmenes son editoriales y no sustituyen el texto de la fuente."
+  },
+  "footer": {
+    "about": "Acerca",
+    "note": "Digest independiente · Paraguay y América Latina",
+    "langRepeat": "Idioma"
+  }
+}

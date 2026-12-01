@@ -1,0 +1,34 @@
+---
+import { LOCALES, href, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  /** Path of the current page after the language prefix, e.g. "digest/2026-11-08/" */
+  path: string;
+  /** Languages in which this exact page exists as real content. Others still link to the same path (a stub is served there). */
+  available: readonly Locale[];
+  small?: boolean;
+}
+const { locale, path, available, small = false } = Astro.props;
+const ui = t(locale);
+---
+<nav class:list={['lang-switch', { small }]} aria-label={ui.langLabel}>
+  {
+    LOCALES.map((l) => {
+      const isCurrent = l === locale;
+      const live = available.includes(l);
+      return (
+        <a
+          href={href(l, path)}
+          class:list={['chip', 'lang', { active: isCurrent, reserved: !live && !isCurrent }]}
+          hreflang={l}
+          lang={l}
+          aria-current={isCurrent ? 'page' : undefined}
+          title={t(l).langName + (live ? '' : ' · ' + t(l).chips.soon)}
+        >
+          {l.toUpperCase()}
+        </a>
+      );
+    })
+  }
+</nav>

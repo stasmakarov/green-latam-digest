@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import LangSwitcher from '../components/LangSwitcher.astro';
+import { LOCALES, DEFAULT_LOCALE, href, rootHref, absoluteUrl, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  /** Path after the language prefix ("" for home, "digest/2026-11-08/"), used by the switcher and hreflang. */
+  path: string;
+  /** Languages where this exact page exists as real content (default: all). Controls hreflang and switcher styling. */
+  available?: readonly Locale[];
+  /** Current top-level nav item. */
+  nav?: 'home' | 'construccion' | 'energia' | 'politica' | 'paises' | 'acerca';
+  noindex?: boolean;
+  ogImage?: string;
+}
+const { locale, title, description, path, available = LOCALES, nav, noindex = false, ogImage } = Astro.props;
+const ui = t(locale);
+const fullTitle = path === '' ? `${ui.siteName} — ${ui.tagline}` : `${title} · ${ui.siteName}`;
+const desc = description ?? ui.metaDescription;
+const canonical = absoluteUrl(href(locale, path), Astro.site);
+const items = [
+  { key: 'home', label: ui.nav.home, to: href(locale) },
+  { key: 'construccion', label: ui.nav.construccion, to: href(locale, 'temas/construccion/') },
+  { key: 'energia', label: ui.nav.energia, to: href(locale, 'temas/energia/') },
+  { key: 'politica', label: ui.nav.politica, to: href(locale, 'temas/politica/') },
+  { key: 'paises', label: ui.nav.paises, to: href(locale, 'paises/paraguay/') },
+  { key: 'acerca', label: ui.nav.acerca, to: href(locale, 'acerca/') },
+] as const;
+---
+<!doctype html>
+<html lang={ui.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={rootHref('favicon.svg')} />
+    <link rel="canonical" href={canonical} />
+    {available.map((l) => <link rel="alternate" hreflang={l} href={absoluteUrl(href(l, path), Astro.site)} />)}
+    {available.includes(DEFAULT_LOCALE) && <link rel="alternate" hreflang="x-default" href={absoluteUrl(href(DEFAULT_LOCALE, path), Astro.site)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale} />
+    {ogImage && <meta property="og:image" content={absoluteUrl(ogImage, Astro.site)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skip}</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={href(locale)}>{ui.siteName}</a>
+        <nav class="main-nav" aria-label={ui.menuLabel}>
+          {items.map((i) => <a href={i.to} aria-current={nav === i.key ? 'page' : undefined}>{i.label}</a>)}
+        </nav>
+        <LangSwitcher locale={locale} path={path} available={available} />
+      </div>
+    </header>
+    <slot name="strip" />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          <p class="footer-links">
+            <a href={href(locale, 'acerca/')}>{ui.footer.about}</a>
+          </p>
+          <p class="muted small">{ui.footer.note}</p>
+        </div>
+        <div class="footer-lang">
+          <span class="muted small">{ui.footer.langRepeat}</span>
+          <LangSwitcher locale={locale} path={path} available={available} small />
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ChipStrip from '../../../components/ChipStrip.astro';
+import IssueCard from '../../../components/IssueCard.astro';
+import { LOCALES, LIVE_COUNTRIES, countLabel, t, type Locale } from '../../../lib/i18n';
+import { issuesFor, issuesByCountry } from '../../../lib/issues';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => LIVE_COUNTRIES.map((country) => ({ params: { lang, country } })));
+}
+const locale = Astro.params.lang as Locale;
+const country = Astro.params.country as (typeof LIVE_COUNTRIES)[number];
+const ui = t(locale);
+const info = ui.countryPage[country];
+const issues = await issuesByCountry(locale, country);
+const topicsWithIssues = [...new Set((await issuesFor(locale)).flatMap((i) => i.data.topics))];
+---
+<Layout locale={locale} title={info.title} description={info.desc} path={`paises/${country}/`} nav="paises">
+  <ChipStrip slot="strip" locale={locale} activeCountry={country} topicsWithIssues={topicsWithIssues} />
+  <div class="page-head">
+    <h1>{info.title}</h1>
+    <p class="lede">{info.desc}</p>
+  </div>
+  {
+    issues.length > 0 ? (
+      <>
+        <div class="section-head">
+          <h2>{countLabel(issues.length, locale)}</h2>
+        </div>
+        {issues.map((i) => <IssueCard issue={i} locale={locale} variant="card" />)}
+      </>
+    ) : (
+      <div class="empty"><strong>{ui.section.empty}</strong>{ui.section.emptyBody}</div>
+    )
+  }
+</Layout>

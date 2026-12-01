@@ -1,0 +1,10 @@
+---
+import { href, t, type Locale } from '../lib/i18n';
+interface Props { locale: Locale; path: string; versions: readonly Locale[] }
+const { locale, path, versions } = Astro.props;
+const ui = t(locale);
+---
+<span class="versions">
+  {ui.versions}:{' '}
+  {versions.map((l, i) => <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={href(l, path)} hreflang={l} lang={l}>{l.toUpperCase()}</a></>)}
+</span>

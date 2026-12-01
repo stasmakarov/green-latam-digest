@@ -1,0 +1,101 @@
+{
+  "langName": "Português",
+  "htmlLang": "pt",
+  "siteName": "Green LatAm Digest",
+  "tagline": "Energia e construção sustentável na América Latina",
+  "metaDescription": "Digest sobre construção sustentável e energia verde no Paraguai e na América Latina.",
+  "nav": {
+    "home": "Início",
+    "construccion": "Construção",
+    "energia": "Energia",
+    "politica": "Política",
+    "paises": "Países",
+    "acerca": "Sobre"
+  },
+  "skip": "Ir para o conteúdo",
+  "langLabel": "Idioma",
+  "menuLabel": "Navegação principal",
+  "filtersLabel": "Temas e países",
+  "topics": {
+    "construccion": {
+      "name": "Construção",
+      "title": "Construção e certificação",
+      "desc": "Edifícios sustentáveis, certificações LEED e EDGE e normas nacionais."
+    },
+    "energia": {
+      "name": "Energia",
+      "title": "Energia",
+      "desc": "Energia solar, armazenamento, redes e geração renovável."
+    },
+    "politica": {
+      "name": "Política",
+      "title": "Política e incentivos",
+      "desc": "Leis, normas, incentivos e financiamento para construção e energia verdes."
+    }
+  },
+  "countries": {
+    "paraguay": "Paraguai",
+    "brasil": "Brasil",
+    "argentina": "Argentina",
+    "chile": "Chile",
+    "mexico": "México",
+    "otros": "outros"
+  },
+  "chips": {
+    "topics": "Temas",
+    "countries": "Países",
+    "soon": "em breve"
+  },
+  "home": {
+    "latest": "Última edição",
+    "previous": "Edições anteriores",
+    "empty": "Ainda não há edições publicadas.",
+    "emptyBody": "A primeira edição chega em breve."
+  },
+  "readMore": "Ler →",
+  "versions": "Versões",
+  "issueNo": "n.º",
+  "pubDate": "Data",
+  "issue": {
+    "items": "Notícias",
+    "conclusion": "O que isso significa para o Paraguai",
+    "sources": "Fontes",
+    "source": "Fonte",
+    "prev": "Anterior",
+    "next": "Próxima",
+    "noNext": "ainda não há edição mais recente",
+    "noPrev": "esta é a primeira edição",
+    "thisPage": "Esta página"
+  },
+  "section": {
+    "count_one": "edição",
+    "count_other": "edições",
+    "empty": "Ainda não há edições nesta seção.",
+    "emptyBody": "A primeira edição sobre este tema aparecerá aqui.",
+    "allIssues": "Todas as edições",
+    "countryTitle": "Paraguai"
+  },
+  "countryPage": {
+    "paraguay": {
+      "title": "Paraguai",
+      "desc": "Todas as edições com notícias do Paraguai."
+    }
+  },
+  "comingSoon": {
+    "title": "Em breve",
+    "body": "Esta página ainda não está disponível neste idioma.",
+    "back": "Voltar ao início"
+  },
+  "about": {
+    "title": "Sobre o Green LatAm Digest",
+    "p1": "O Green LatAm Digest é um digest sobre construção sustentável e energia verde no Paraguai e na América Latina. Cada edição traz cinco notícias com suas fontes e uma conclusão breve.",
+    "p2": "Cobertura: toda a América Latina, com o Paraguai em primeiro lugar. As seções são temas (construção e certificação, energia, política e incentivos); os países funcionam como etiquetas.",
+    "p3": "Idiomas: espanhol (padrão), russo, inglês e português. O seletor de idioma abre a mesma página em outro idioma.",
+    "p4": "Cada notícia leva à fonte original. Os resumos são editoriais e não substituem o texto da fonte."
+  },
+  "footer": {
+    "about": "Sobre",
+    "note": "Digest independente · Paraguai e América Latina",
+    "langRepeat": "Idioma"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "langName": "English",
+  "htmlLang": "en",
+  "siteName": "Green LatAm Digest",
+  "tagline": "Energy and sustainable building in Latin America",
+  "metaDescription": "A digest on green building and green energy in Paraguay and Latin America.",
+  "nav": {
+    "home": "Home",
+    "construccion": "Building",
+    "energia": "Energy",
+    "politica": "Policy",
+    "paises": "Countries",
+    "acerca": "About"
+  },
+  "skip": "Skip to content",
+  "langLabel": "Language",
+  "menuLabel": "Main navigation",
+  "filtersLabel": "Topics and countries",
+  "topics": {
+    "construccion": {
+      "name": "Building",
+      "title": "Building and certification",
+      "desc": "Sustainable buildings, LEED and EDGE certification, and national standards."
+    },
+    "energia": {
+      "name": "Energy",
+      "title": "Energy",
+      "desc": "Solar power, storage, grids and renewable generation."
+    },
+    "politica": {
+      "name": "Policy",
+      "title": "Policy and incentives",
+      "desc": "Laws, standards, incentives and financing for green building and energy."
+    }
+  },
+  "countries": {
+    "paraguay": "Paraguay",
+    "brasil": "Brazil",
+    "argentina": "Argentina",
+    "chile": "Chile",
+    "mexico": "Mexico",
+    "otros": "others"
+  },
+  "chips": {
+    "topics": "Topics",
+    "countries": "Countries",
+    "soon": "soon"
+  },
+  "home": {
+    "latest": "Latest issue",
+    "previous": "Previous issues",
+    "empty": "No issues published yet.",
+    "emptyBody": "The first issue is coming soon."
+  },
+  "readMore": "Read →",
+  "versions": "Versions",
+  "issueNo": "No.",
+  "pubDate": "Date",
+  "issue": {
+    "items": "News",
+    "conclusion": "What it means for Paraguay",
+    "sources": "Sources",
+    "source": "Source",
+    "prev": "Previous",
+    "next": "Next",
+    "noNext": "no newer issue yet",
+    "noPrev": "this is the first issue",
+    "thisPage": "This page"
+  },
+  "section": {
+    "count_one": "issue",
+    "count_other": "issues",
+    "empty": "No issues in this section yet.",
+    "emptyBody": "The first issue on this topic will appear here.",
+    "allIssues": "All issues",
+    "countryTitle": "Paraguay"
+  },
+  "countryPage": {
+    "paraguay": {
+      "title": "Paraguay",
+      "desc": "All issues with news from Paraguay."
+    }
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "body": "This page is not available in this language yet.",
+    "back": "Back to the home page"
+  },
+  "about": {
+    "title": "About Green LatAm Digest",
+    "p1": "Green LatAm Digest is a digest on green building and green energy in Paraguay and across Latin America. Each issue brings five news items with their sources and a short takeaway.",
+    "p2": "Coverage: all of Latin America, Paraguay first. Sections are topics (building and certification, energy, policy and incentives); countries work as tags.",
+    "p3": "Languages: Spanish (default), Russian, English and Portuguese. The language switcher opens the same page in another language.",
+    "p4": "Every news item links to its original source. Summaries are editorial and do not replace the source text."
+  },
+  "footer": {
+    "about": "About",
+    "note": "Independent digest · Paraguay and Latin America",
+    "langRepeat": "Language"
+  }
+}

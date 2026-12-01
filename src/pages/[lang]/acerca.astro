@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { LOCALES, t, type Locale } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+---
+<Layout locale={locale} title={ui.about.title} path="acerca/" nav="acerca">
+  <article class="about">
+    <h1>{ui.about.title}</h1>
+    <p>{ui.about.p1}</p>
+    <p>{ui.about.p2}</p>
+    <p>{ui.about.p3}</p>
+    <p class="muted">{ui.about.p4}</p>
+  </article>
+</Layout>

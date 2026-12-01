@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ChipStrip from '../../components/ChipStrip.astro';
+import IssueCard from '../../components/IssueCard.astro';
+import { LOCALES, t, type Locale } from '../../lib/i18n';
+import { issuesFor } from '../../lib/issues';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const locale = Astro.params.lang as Locale;
+const ui = t(locale);
+const issues = await issuesFor(locale);
+const [latest, ...previous] = issues;
+const topicsWithIssues = [...new Set(issues.flatMap((i) => i.data.topics))];
+---
+<Layout locale={locale} title={ui.nav.home} path="" nav="home">
+  <ChipStrip slot="strip" locale={locale} topicsWithIssues={topicsWithIssues} />
+  {
+    latest ? (
+      <>
+        <div class="section-head"><h2>{ui.home.latest}</h2></div>
+        <IssueCard issue={latest} locale={locale} variant="feature" />
+        {previous.length > 0 && (
+          <>
+            <div class="section-head"><h2>{ui.home.previous}</h2></div>
+            {previous.map((i) => <IssueCard issue={i} locale={locale} variant="row" />)}
+          </>
+        )}
+      </>
+    ) : (
+      <div class="empty"><strong>{ui.home.empty}</strong>{ui.home.emptyBody}</div>
+    )
+  }
+</Layout>

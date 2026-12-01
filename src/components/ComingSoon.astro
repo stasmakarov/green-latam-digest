@@ -1,0 +1,12 @@
+---
+import { href, t, type Locale } from '../lib/i18n';
+interface Props { locale: Locale; backLocale?: Locale }
+const { locale, backLocale = locale } = Astro.props;
+const ui = t(locale);
+---
+<section class="stub">
+  <p class="stub-badge">{locale.toUpperCase()}</p>
+  <h1>{ui.comingSoon.title}</h1>
+  <p>{ui.comingSoon.body}</p>
+  <p><a class="read" href={href(backLocale)}>← {t(backLocale).comingSoon.back}</a></p>
+</section>

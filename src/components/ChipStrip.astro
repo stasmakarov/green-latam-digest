@@ -1,0 +1,51 @@
+---
+import { TOPICS, LIVE_COUNTRIES, RESERVED_COUNTRIES, href, t, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  activeTopic?: string;
+  activeCountry?: string;
+  /** Topics that have at least one issue in this language (others are drawn as reserved chips, still linked to the empty state). */
+  topicsWithIssues?: readonly string[];
+}
+const { locale, activeTopic, activeCountry, topicsWithIssues = [] } = Astro.props;
+const ui = t(locale);
+---
+<div class="chip-strip" role="group" aria-label={ui.filtersLabel}>
+  <div class="chip-group">
+    <span class="chip-label">{ui.chips.topics}</span>
+    {
+      TOPICS.map((topic) => (
+        <a
+          class:list={['chip', { active: activeTopic === topic, reserved: !topicsWithIssues.includes(topic) && activeTopic !== topic }]}
+          href={href(locale, `temas/${topic}/`)}
+          aria-current={activeTopic === topic ? 'page' : undefined}
+        >
+          {ui.topics[topic].name}
+        </a>
+      ))
+    }
+  </div>
+  <div class="chip-group">
+    <span class="chip-label">{ui.chips.countries}</span>
+    {
+      LIVE_COUNTRIES.map((c) => (
+        <a
+          class:list={['chip', { active: activeCountry === c }]}
+          href={href(locale, `paises/${c}/`)}
+          aria-current={activeCountry === c ? 'page' : undefined}
+        >
+          {ui.countries[c]}
+        </a>
+      ))
+    }
+    {
+      RESERVED_COUNTRIES.map((c) => (
+        <span class="chip reserved disabled" title={ui.chips.soon} aria-disabled="true">
+          {ui.countries[c]}
+        </span>
+      ))
+    }
+    <span class="chip reserved disabled" title={ui.chips.soon} aria-disabled="true">{ui.countries.otros} →</span>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { href, t, formatDate, isoDate, type Locale } from '../lib/i18n';
+import { translationsOf, type Issue } from '../lib/issues';
+import VersionLinks from './VersionLinks.astro';
+
+interface Props {
+  issue: Issue;
+  locale: Locale;
+  /** "feature": big latest-issue card. "row": compact list row. "card": medium card with cover. */
+  variant?: 'feature' | 'card' | 'row';
+}
+const { issue, locale, variant = 'card' } = Astro.props;
+const ui = t(locale);
+const d = issue.data;
+const url = href(locale, `digest/${d.translationKey}/`);
+const versions = await translationsOf(d.translationKey);
+const tags = [...d.countries.map((c) => ui.countries[c]), ...d.topics.map((x) => ui.topics[x].name)];
+const HeadingTag = variant === 'feature' ? 'h2' : 'h3';
+---
+<article class:list={['issue-card', variant]}>
+  {
+    variant !== 'row' && (
+      <a class="cover" href={url} tabindex="-1" aria-hidden="true">
+        <Image src={d.cover} alt="" width={variant === 'feature' ? 800 : 480} loading={variant === 'feature' ? 'eager' : 'lazy'} />
+      </a>
+    )
+  }
+  <div class="body">
+    <p class="meta">
+      <time datetime={isoDate(d.pubDate)}>{formatDate(d.pubDate, locale)}</time>
+      {tags.map((tag) => <><span aria-hidden="true">·</span><span>{tag}</span></>)}
+    </p>
+    <HeadingTag class="title"><a href={url}>{d.title}</a></HeadingTag>
+    {variant !== 'row' && <p class="lead">{d.lead}</p>}
+    <p class="actions">
+      <a class="read" href={url}>{ui.readMore}</a>
+      <VersionLinks locale={locale} path={`digest/${d.translationKey}/`} versions={versions} />
+    </p>
+  </div>
+</article>

@@ -1,0 +1,19 @@
+---
+import { DEFAULT_LOCALE, href, absoluteUrl } from '../lib/i18n';
+// Static redirect "/" -> "/es/" that respects the base path.
+const target = href(DEFAULT_LOCALE);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Green LatAm Digest</title>
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={absoluteUrl(target, Astro.site)} />
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body>
+    <p><a href={target}>Green LatAm Digest → /es/</a></p>
+  </body>
+</html>
