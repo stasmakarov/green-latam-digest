@@ -1,33 +1,70 @@
-/* All design tokens live here. Grey low-fi stage: change these to restyle the whole site. */
+/* Variant A — "Editorial": cream paper, serif headings, deep green, magazine rules.
+   All design tokens live here. */
 :root {
-  /* greys from the approved wireframes */
-  --c-bg: #ffffff;
-  --c-ink: #1e1e1e;
-  --c-muted: #5a5a5a;
-  --c-line: #1e1e1e;
-  --c-header: #e8e8e8;
-  --c-card: #e4e4e4;
-  --c-card-lt: #ececec;
-  --c-footer: #d6d6d6;
-  --c-reserved: #f5f5f5;
-  --c-reserved-ink: #8c8c8c;
-  --c-active: #c8c8c8;
-  --c-cover: #b0b0b0;
-  --c-focus: #000000;
+  --font-heading: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-brand: var(--font-heading);
+  --font-section: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;
+  --font-lead: var(--font-heading);
+  --font-body: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-ui: var(--font-body);
 
-  /* type */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --fs-base: 1.0625rem;
   --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.75rem;
-  --fs-2xl: 2.25rem;
-  --lh: 1.55;
+  --fs-lg: 1.3rem;
+  --fs-xl: 2.5rem;
+  --fs-2xl: 2.6rem;
+  --fs-item: 1.4rem;
+  --fs-lead: 1.2rem;
+  --fs-lead-big: 1.4rem;
+  --fs-section: 0.8125rem;
+  --fs-brand: 2.15rem;
+  --fs-brand-m: 1.6rem;
+  --lh: 1.6;
+  --fw-heading: 650;
+  --fw-brand: 700;
+  --fw-section: 700;
+  --ls-heading: -0.012em;
+  --ls-brand: -0.02em;
+  --ls-section: 0.14em;
+  --tt-section: uppercase;
 
-  /* layout */
-  --content-w: 1200px;
-  --gutter: 1.25rem;
-  --gap: 1rem;
-  --border: 1px solid var(--c-line);
-  --radius: 0;
+  --content-w: 1120px;
+  --gutter: 1.5rem;
+  --main-pad-top: 0.5rem;
+
+  /* palette: cream / ink / greens / grey */
+  --c-bg: #f6f4ef;
+  --c-surface: #fbf9f4;
+  --c-surface-2: #e7e2d6;
+  --c-ink: #1c1917;
+  --c-ink-soft: #3a3632;
+  --c-muted: #57534e;
+  --c-line: #d9d3c4;
+  --c-line-strong: #b5ad98;
+  --c-accent: #1b4332;
+  --c-accent-2: #2d6a4f;
+  --c-accent-3: #52b788;
+  --c-accent-ink: #f6f4ef;
+  --c-accent-soft: #e1eadb;
+  --c-link: #1b4332;
+  --c-reserved-bg: #efece4;
+  --c-reserved-ink: #5f6672; /* >= 4.5:1 on the reserved background */
+  --c-reserved-line: #9ca3af;
+  --c-focus: #1b4332;
+  --c-section-ink: #1b4332;
+  --c-conclusion-bg: #e1eadb;
+  --c-conclusion-ink: #14281f;
+
+  --c-header-bg: #f6f4ef;
+  --c-header-ink: #1c1917;
+  --c-strip-bg: #efebe0;
+  --c-footer-bg: #1b4332;
+  --c-footer-ink: #f6f4ef;
+  --c-switch-bg: transparent;
+  --c-switch-line: #1b4332;
+  --c-switch-hover: #e1eadb;
+  --c-switch-active-bg: #1b4332;
+  --c-switch-active-ink: #f6f4ef;
+
+  --radius-chip: 2px;
 }
