@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#e8e8e8"/><path d="M6 26C6 14 14 7 26 6c0 12-7 20-20 20z" fill="#8c8c8c"/><path d="M8 24C13 18 17 14 22 10" stroke="#1e1e1e" stroke-width="1.6" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Green LatAm Digest">
+  <rect width="32" height="32" fill="#F6F4EF"/>
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#1B4332" stroke-width="2"/>
+  <path d="M7.5 25C7.5 14 16 7.5 25.5 6.5c-.2 11-6.5 18.5-18 18.5z" fill="#1B4332"/>
+  <path d="M11 22C15.2 16.8 19.2 12.6 24.2 9.2" fill="none" stroke="#52B788" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

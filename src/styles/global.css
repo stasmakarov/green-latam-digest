@@ -161,9 +161,35 @@ a.chip.reserved:hover { background: var(--c-surface); border-color: var(--c-mute
 /* ---------- Variant A extras: editorial ---------- */
 .site-header { border-top: 6px solid var(--c-accent); border-bottom: 1px solid var(--c-ink); box-shadow: 0 3px 0 var(--c-bg), 0 4px 0 var(--c-ink); margin-bottom: 4px; }
 .header-row { padding-block: 1.25rem 1.1rem; }
-.brand { display: flex; flex-direction: column; gap: 0.2rem; flex: 0 1 25rem; }
-.brand .tagline { display: block; font-family: var(--font-lead); font-style: italic; font-weight: 400; font-size: 0.95rem; letter-spacing: 0; color: var(--c-muted); }
-.main-nav { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.8125rem; font-weight: 600; }
+.header-row { flex-wrap: nowrap; align-items: center; }
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 0 0 auto;
+  gap: 0.15rem;
+  /* width follows the name; the tagline must not widen the header */
+  width: max-content;
+  max-width: 22rem;
+}
+.brand .name { white-space: nowrap; }
+.brand .tagline {
+  display: block;
+  font-family: var(--font-lead);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--c-muted);
+  width: 0;
+  min-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.main-nav { text-transform: uppercase; letter-spacing: 0.045em; font-size: 0.8125rem; font-weight: 600; flex-wrap: nowrap; flex: 1 1 auto; justify-content: flex-end; gap: 0.3rem 1rem; min-width: 0; }
+.main-nav a { white-space: nowrap; }
+.header-row .lang-switch { flex: 0 0 auto; }
 .chip-strip { border-top: 0; }
 .chip { background: var(--c-bg); }
 .chip.disabled { background: transparent; }
@@ -219,5 +245,7 @@ h1 { font-size: 3rem; line-height: 1.05; }
   .news p, .news .src { padding-left: 0; }
   .news .num { font-size: 1.6rem; }
   .header-row { padding-block: 1rem 0.8rem; }
-  .brand .tagline { font-size: 0.85rem; }
+  .header-row { flex-wrap: wrap; }
+  .brand { flex: 1 1 auto; }
+  .brand .tagline { font-size: 0.85rem; white-space: normal; overflow: visible; text-overflow: unset; }
 }
