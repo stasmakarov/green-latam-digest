@@ -67,7 +67,7 @@ const stubBack = locale; // every language has a live home page, so the stub lin
             <div class="section-head"><h2>{g.heading}</h2></div>
             <ol class="news">
               {g.items.map(({ item, n }) => (
-                <li>
+                <li id={`item-${n}`}>
                   <h3><span class="num">{n}.</span>{item.title}</h3>
                   <p>{item.body}</p>
                   <p class="src">

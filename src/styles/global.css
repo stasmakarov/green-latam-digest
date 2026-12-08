@@ -250,3 +250,12 @@ h1 { font-size: 3rem; line-height: 1.05; }
   .brand .tagline { font-size: 0.85rem; white-space: normal; overflow: visible; text-overflow: unset; }
 }
 .news .tag-country { background: var(--c-accent-soft); border-color: transparent; font-weight: 600; }
+
+/* country archive: news items grouped by the issue they appeared in */
+.country-issue { max-width: 46rem; }
+.country-issue + .country-issue { margin-top: 2.25rem; }
+.country-issue-head { display: flex; flex-wrap: wrap; gap: 0.2rem 0.45rem; align-items: baseline; font-family: var(--font-ui); font-size: var(--fs-sm); color: var(--c-muted); margin: 0 0 0.35rem; }
+.country-issue-head a { color: var(--c-link); font-weight: 600; }
+.country-news .num { font-size: 1.35rem; min-width: 1.2rem; }
+.country-news .src .in-issue { color: var(--c-link); font-weight: 600; white-space: nowrap; }
+html { scroll-padding-top: 1.5rem; }

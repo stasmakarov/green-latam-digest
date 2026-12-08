@@ -83,10 +83,12 @@
     "countryTitle": "Paraguai"
   },
   "countryPage": {
-    "paraguay": {
-      "title": "Paraguai",
-      "desc": "Todas as edições com notícias do Paraguai."
-    }
+    "desc": "Todas as notícias sobre {country} nas edições do digest.",
+    "inIssue": "Na edição",
+    "empty": "Ainda não há notícias sobre {country} neste idioma.",
+    "emptyBody": "Quando sair uma edição com notícias sobre {country} neste idioma, elas aparecerão aqui.",
+    "news_one": "notícia",
+    "news_other": "notícias"
   },
   "comingSoon": {
     "title": "Em breve",

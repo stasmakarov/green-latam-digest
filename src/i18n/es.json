@@ -83,10 +83,12 @@
     "countryTitle": "Paraguay"
   },
   "countryPage": {
-    "paraguay": {
-      "title": "Paraguay",
-      "desc": "Todos los números con noticias de Paraguay."
-    }
+    "desc": "Todas las noticias de {country} en los números del digest.",
+    "inIssue": "En el número",
+    "empty": "Aún no hay noticias de {country} en este idioma.",
+    "emptyBody": "Cuando se publique un número con noticias de {country} en este idioma, aparecerán aquí.",
+    "news_one": "noticia",
+    "news_other": "noticias"
   },
   "comingSoon": {
     "title": "Coming soon · Próximamente",

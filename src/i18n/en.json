@@ -83,10 +83,12 @@
     "countryTitle": "Paraguay"
   },
   "countryPage": {
-    "paraguay": {
-      "title": "Paraguay",
-      "desc": "All issues with news from Paraguay."
-    }
+    "desc": "All news about {country} across the digest issues.",
+    "inIssue": "In the issue",
+    "empty": "No news about {country} in this language yet.",
+    "emptyBody": "When an issue with news about {country} is published in this language, it will appear here.",
+    "news_one": "news item",
+    "news_other": "news items"
   },
   "comingSoon": {
     "title": "Coming soon",

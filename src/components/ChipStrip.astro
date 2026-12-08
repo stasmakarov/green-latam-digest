@@ -1,5 +1,6 @@
 ---
-import { TOPICS, LIVE_COUNTRIES, RESERVED_COUNTRIES, href, t, type Locale } from '../lib/i18n';
+import { TOPICS, COUNTRIES, href, t, type Locale } from '../lib/i18n';
+import { countriesWithPages } from '../lib/issues';
 
 interface Props {
   locale: Locale;
@@ -10,6 +11,8 @@ interface Props {
 }
 const { locale, activeTopic, activeCountry, topicsWithIssues = [] } = Astro.props;
 const ui = t(locale);
+// Countries with at least one news item get a link to their archive page; the others stay reserved (disabled) chips.
+const liveCountries = await countriesWithPages();
 ---
 <div class="chip-strip" role="group" aria-label={ui.filtersLabel}>
   <div class="chip-group">
@@ -29,22 +32,21 @@ const ui = t(locale);
   <div class="chip-group">
     <span class="chip-label">{ui.chips.countries}</span>
     {
-      LIVE_COUNTRIES.map((c) => (
-        <a
-          class:list={['chip', { active: activeCountry === c }]}
-          href={href(locale, `paises/${c}/`)}
-          aria-current={activeCountry === c ? 'page' : undefined}
-        >
-          {ui.countries[c]}
-        </a>
-      ))
-    }
-    {
-      RESERVED_COUNTRIES.map((c) => (
-        <span class="chip reserved disabled" title={ui.chips.soon} aria-disabled="true">
-          {ui.countries[c]}
-        </span>
-      ))
+      COUNTRIES.map((c) =>
+        liveCountries.includes(c) ? (
+          <a
+            class:list={['chip', { active: activeCountry === c }]}
+            href={href(locale, `paises/${c}/`)}
+            aria-current={activeCountry === c ? 'page' : undefined}
+          >
+            {ui.countries[c]}
+          </a>
+        ) : (
+          <span class="chip reserved disabled" title={ui.chips.soon} aria-disabled="true">
+            {ui.countries[c]}
+          </span>
+        ),
+      )
     }
     <span class="chip reserved disabled" title={ui.chips.soon} aria-disabled="true">{ui.countries.otros} →</span>
   </div>

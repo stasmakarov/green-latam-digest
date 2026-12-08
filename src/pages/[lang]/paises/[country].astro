@@ -1,36 +1,72 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ChipStrip from '../../../components/ChipStrip.astro';
-import IssueCard from '../../../components/IssueCard.astro';
-import { LOCALES, LIVE_COUNTRIES, countLabel, t, type Locale } from '../../../lib/i18n';
-import { issuesFor, issuesByCountry } from '../../../lib/issues';
+import { LOCALES, href, t, formatDate, isoDate, newsCountLabel, fillCountry, type Country, type Locale } from '../../../lib/i18n';
+import { countriesWithPages, issuesFor, newsByCountry } from '../../../lib/issues';
 
-export function getStaticPaths() {
-  return LOCALES.flatMap((lang) => LIVE_COUNTRIES.map((country) => ({ params: { lang, country } })));
+// One archive page per language x country that has at least one news item in any issue.
+// The country list comes from the content (item-level country tags, falling back to the issue's countries).
+export async function getStaticPaths() {
+  const countries = await countriesWithPages();
+  return LOCALES.flatMap((lang) => countries.map((country) => ({ params: { lang, country } })));
 }
 const locale = Astro.params.lang as Locale;
-const country = Astro.params.country as (typeof LIVE_COUNTRIES)[number];
+const country = Astro.params.country as Country;
 const ui = t(locale);
-const info = ui.countryPage[country];
-const issues = await issuesByCountry(locale, country);
+const cp = ui.countryPage;
+const name = ui.countries[country];
+const desc = fillCountry(cp.desc, country, locale);
+const emptyTitle = fillCountry(cp.empty, country, locale);
+const emptyBody = fillCountry(cp.emptyBody, country, locale);
+const groups = await newsByCountry(locale, country);
+const total = groups.reduce((n, g) => n + g.items.length, 0);
 const topicsWithIssues = [...new Set((await issuesFor(locale)).flatMap((i) => i.data.topics))];
 ---
-<Layout locale={locale} title={info.title} description={info.desc} path={`paises/${country}/`} nav="paises">
+<Layout locale={locale} title={name} description={desc} path={`paises/${country}/`} nav="paises">
   <ChipStrip slot="strip" locale={locale} activeCountry={country} topicsWithIssues={topicsWithIssues} />
   <div class="page-head">
-    <h1>{info.title}</h1>
-    <p class="lede">{info.desc}</p>
+    <h1>{name}</h1>
+    <p class="lede">{desc}</p>
   </div>
   {
-    issues.length > 0 ? (
+    total > 0 ? (
       <>
         <div class="section-head">
-          <h2>{countLabel(issues.length, locale)}</h2>
+          <h2>{newsCountLabel(total, locale)}</h2>
         </div>
-        {issues.map((i) => <IssueCard issue={i} locale={locale} variant="card" />)}
+        {groups.map(({ issue, items }) => {
+          const issueUrl = href(locale, `digest/${issue.data.translationKey}/`);
+          return (
+            <section class="country-issue">
+              <p class="country-issue-head">
+                <a href={issueUrl}>{issue.data.title}</a>
+                <span aria-hidden="true">·</span>
+                <time datetime={isoDate(issue.data.pubDate)}>{formatDate(issue.data.pubDate, locale)}</time>
+              </p>
+              <ol class="news country-news">
+                {items.map(({ item, n }) => (
+                  <li>
+                    <h3><span class="num">{n}.</span>{item.title}</h3>
+                    <p>{item.body}</p>
+                    <p class="src">
+                      <span>{ui.issue.source}: <a href={item.sourceUrl} rel="noopener" target="_blank">{item.sourceName}</a></span>
+                      <a class="in-issue" href={`${issueUrl}#item-${n}`}>{cp.inIssue} →</a>
+                      {((item.countries ?? []).length > 0 || (item.topics ?? []).length > 0) && (
+                        <span class="tags">
+                          {(item.countries ?? []).map((c) => <span class="tag tag-country">{ui.countries[c]}</span>)}
+                          {(item.topics ?? []).map((x) => <span class="tag">{ui.topics[x].name}</span>)}
+                        </span>
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        })}
       </>
     ) : (
-      <div class="empty"><strong>{ui.section.empty}</strong>{ui.section.emptyBody}</div>
+      <div class="empty"><strong>{emptyTitle}</strong>{emptyBody}</div>
     )
   }
 </Layout>
