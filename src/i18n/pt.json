@@ -39,6 +39,8 @@
     "argentina": "Argentina",
     "chile": "Chile",
     "mexico": "México",
+    "uruguay": "Uruguai",
+    "colombia": "Colômbia",
     "otros": "outros"
   },
   "chips": {
@@ -65,7 +67,12 @@
     "next": "Próxima",
     "noNext": "ainda não há edição mais recente",
     "noPrev": "esta é a primeira edição",
-    "thisPage": "Esta página"
+    "thisPage": "Esta página",
+    "blocks": {
+      "paraguay": "Paraguai",
+      "region": "Região"
+    },
+    "tagsLabel": "Tags"
   },
   "section": {
     "count_one": "edição",

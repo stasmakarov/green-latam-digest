@@ -26,6 +26,19 @@ if (issue) {
   next = idx > 0 ? list[idx - 1] : undefined;
   prev = idx < list.length - 1 ? list[idx + 1] : undefined;
 }
+// Items may belong to a block ("Paraguay" / "Región"); numbering runs across blocks.
+// Issues without blocks (n.º 1–2) render as one list under the generic "News" heading.
+type IssueItem = NonNullable<typeof issue>['data']['items'][number];
+const groups: { key: string; heading: string; items: { item: IssueItem; n: number }[] }[] = [];
+issue?.data.items.forEach((item, i) => {
+  const key = item.block ?? '_';
+  let g = groups[groups.length - 1];
+  if (!g || g.key !== key) {
+    g = { key, heading: item.block ? ui.issue.blocks[item.block] : ui.issue.items, items: [] };
+    groups.push(g);
+  }
+  g.items.push({ item, n: i + 1 });
+});
 const stubBack = locale; // every language has a live home page, so the stub links back to it
 ---
 {
@@ -49,21 +62,28 @@ const stubBack = locale; // every language has a live home page, so the stub lin
         <h1>{issue.data.title}</h1>
         <p class="lead-big">{issue.data.lead}</p>
 
-        <div class="section-head"><h2>{ui.issue.items}</h2></div>
-        <ol class="news">
-          {issue.data.items.map((item, n) => (
-            <li>
-              <h3><span class="num">{n + 1}.</span>{item.title}</h3>
-              <p>{item.body}</p>
-              <p class="src">
-                <span>{ui.issue.source}: <a href={item.sourceUrl} rel="noopener" target="_blank">{item.sourceName}</a></span>
-                {(item.topics ?? []).length > 0 && (
-                  <span class="tags">{item.topics!.map((x) => <span class="tag">{ui.topics[x].name}</span>)}</span>
-                )}
-              </p>
-            </li>
-          ))}
-        </ol>
+        {groups.map((g) => (
+          <>
+            <div class="section-head"><h2>{g.heading}</h2></div>
+            <ol class="news">
+              {g.items.map(({ item, n }) => (
+                <li>
+                  <h3><span class="num">{n}.</span>{item.title}</h3>
+                  <p>{item.body}</p>
+                  <p class="src">
+                    <span>{ui.issue.source}: <a href={item.sourceUrl} rel="noopener" target="_blank">{item.sourceName}</a></span>
+                    {((item.countries ?? []).length > 0 || (item.topics ?? []).length > 0) && (
+                      <span class="tags">
+                        {(item.countries ?? []).map((c) => <span class="tag tag-country">{ui.countries[c]}</span>)}
+                        {(item.topics ?? []).map((x) => <span class="tag">{ui.topics[x].name}</span>)}
+                      </span>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </>
+        ))}
 
         <section class="conclusion">
           <h2>{ui.issue.conclusion}</h2>

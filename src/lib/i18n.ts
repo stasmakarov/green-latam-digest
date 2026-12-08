@@ -10,7 +10,7 @@ export const TOPICS = ['construccion', 'energia', 'politica'] as const;
 export type Topic = (typeof TOPICS)[number];
 /** Countries with a live archive page. Other countries are shown as reserved chips. */
 export const LIVE_COUNTRIES = ['paraguay'] as const;
-export const RESERVED_COUNTRIES = ['brasil', 'argentina', 'chile', 'mexico'] as const;
+export const RESERVED_COUNTRIES = ['brasil', 'argentina', 'chile', 'mexico', 'uruguay', 'colombia'] as const;
 
 const ui = { es, ru, en, pt };
 export type UI = typeof es;

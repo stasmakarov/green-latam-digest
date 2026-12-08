@@ -6,17 +6,26 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'materials', 'digests');
 const DEST = join(ROOT, 'src', 'content', 'issues');
 const LANGS = ['es', 'ru', 'en', 'pt'];
+const require = createRequire(import.meta.url);
+const UI = Object.fromEntries(LANGS.map((l) => [l, require(`../src/i18n/${l}.json`)]));
+const norm = (x) => x.trim().toLowerCase();
 
 // Issue-level metadata (the markdown sources carry none). Edit when adding an issue.
 const META = {
   default: { countries: ['paraguay'], topics: ['construccion'] },
   // '2026-12-01': { countries: ['paraguay', 'brasil'], topics: ['energia'] },
+  '2026-12-08': { countries: ['paraguay', 'brasil', 'chile', 'colombia'], topics: ['construccion', 'energia', 'politica'] },
 };
+
+// Regional issues (n.º 3+) may group items under "## Paraguay" / "## Región" headings (localized, see
+// ui.issue.blocks) and tag each item with a line "Etiquetas: Brasil · energía · política" (localized names
+// from ui.countries / ui.topics[*].name, separated by "·" or ","), placed right before the "Fuente:" line.
 
 const CONCLUSION_LABEL =
   /^(Qué significa para Paraguay|Что это значит для Парагвая|What it means for Paraguay|O que isso significa para o Paraguai):\s*/;
@@ -34,7 +43,18 @@ function sourceName(url) {
     'lanacion.com.py': 'La Nación',
     'revistaceopy.com': 'Revista CEO',
     'latribuna.com.py': 'La Tribuna',
+    'mopc.gov.py': 'MOPC',
+    'mades.gov.py': 'MADES',
+    'forbes.com.py': 'Forbes Paraguay',
+    'camacol.co': 'Camacol',
+    'energiafutura.cl': 'Energía Futura',
+    'energiaestrategica.com': 'Energía Estratégica',
+    'pv-magazine-latam.com': 'pv magazine Latam',
   };
+  if (h === 'gov.br') {
+    if (u.pathname.includes('/aneel/')) return 'ANEEL';
+    if (u.pathname.includes('/mme/')) return 'Ministério de Minas e Energia';
+  }
   if (names[h]) return names[h];
   if (h.endsWith('linkedin.com')) {
     if (u.pathname.includes('raicesrealestatepy')) return 'LinkedIn · Raíces Real Estate';
@@ -44,7 +64,13 @@ function sourceName(url) {
   return h;
 }
 
-function parse(text, file) {
+function parse(text, file, locale) {
+  const ui = UI[locale];
+  const blockByName = Object.fromEntries(Object.entries(ui.issue.blocks).map(([k, v]) => [norm(v), k]));
+  const countryByName = Object.fromEntries(Object.entries(ui.countries).map(([k, v]) => [norm(v), k]));
+  const topicByName = Object.fromEntries(Object.entries(ui.topics).map(([k, v]) => [norm(v.name), k]));
+  const TAGS_LABEL = new RegExp(`^${ui.issue.tagsLabel}:\\s*(.+)$`);
+  let block;
   const blocks = text.replace(/\r\n/g, '\n').trim().split(/\n{2,}/);
   const title = blocks[0].replace(/^#\s+/, '').trim();
   const issue = Number((title.match(/(\d+)\s*$/) || [])[1]);
@@ -61,17 +87,35 @@ function parse(text, file) {
       const m = lines[lines.length - 1].match(SOURCE_LABEL);
       if (!m) throw new Error(`${file}: item "${itemTitle}" has no source line`);
       const sourceUrl = m[2];
-      items.push({ title: itemTitle, body: lines.slice(1, -1).join(' ').trim(), sourceUrl, sourceName: sourceName(sourceUrl) });
+      let bodyLines = lines.slice(1, -1);
+      const item = { title: itemTitle, body: '', sourceUrl, sourceName: sourceName(sourceUrl) };
+      const tm = bodyLines.length && bodyLines[bodyLines.length - 1].match(TAGS_LABEL);
+      if (tm) {
+        bodyLines = bodyLines.slice(0, -1);
+        const countries = [], topics = [];
+        for (const name of tm[1].split(/\s*[·,]\s*/).filter(Boolean)) {
+          if (countryByName[norm(name)]) countries.push(countryByName[norm(name)]);
+          else if (topicByName[norm(name)]) topics.push(topicByName[norm(name)]);
+          else throw new Error(`${file}: item "${itemTitle}": unknown tag "${name}"`);
+        }
+        if (countries.length) item.countries = countries;
+        if (topics.length) item.topics = topics;
+      }
+      item.body = bodyLines.join(' ').trim();
+      if (block) item.block = block;
+      items.push(item);
     } else if (CONCLUSION_LABEL.test(b)) {
       conclusion = b.replace(CONCLUSION_LABEL, '').trim();
       conclusion = conclusion.charAt(0).toUpperCase() + conclusion.slice(1); // label is shown separately as a heading
+    } else if (/^## /.test(b) && blockByName[norm(b.replace(/^##\s+/, ''))]) {
+      block = blockByName[norm(b.replace(/^##\s+/, ''))];
     } else if (b.startsWith('## ')) {
       sourcesUrls = [...b.matchAll(/<(https?:[^>]+)>/g)].map((x) => x[1]);
     } else if (/^- </.test(b)) {
       sourcesUrls = [...b.matchAll(/<(https?:[^>]+)>/g)].map((x) => x[1]);
     }
   }
-  if (items.length !== 5) console.warn(`! ${file}: expected 5 items, got ${items.length}`);
+  if (items.length < 5 || items.length > 6) console.warn(`! ${file}: expected 5–6 items, got ${items.length}`);
   if (!conclusion) throw new Error(`${file}: conclusion not found`);
   const a = items.map((i) => i.sourceUrl).join('|');
   if (sourcesUrls.length && a !== sourcesUrls.join('|')) console.warn(`! ${file}: sources list differs from item sources`);
@@ -88,7 +132,7 @@ for (const date of dates) {
   for (const locale of LANGS) {
     const file = join(SRC, date, `${locale}.md`);
     if (!existsSync(file)) continue;
-    const p = parse(readFileSync(file, 'utf8'), file);
+    const p = parse(readFileSync(file, 'utf8'), file, locale);
     const fm = {
       title: p.title,
       issue: p.issue,

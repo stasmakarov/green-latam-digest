@@ -39,6 +39,8 @@
     "argentina": "Argentina",
     "chile": "Chile",
     "mexico": "Mexico",
+    "uruguay": "Uruguay",
+    "colombia": "Colombia",
     "otros": "others"
   },
   "chips": {
@@ -65,7 +67,12 @@
     "next": "Next",
     "noNext": "no newer issue yet",
     "noPrev": "this is the first issue",
-    "thisPage": "This page"
+    "thisPage": "This page",
+    "blocks": {
+      "paraguay": "Paraguay",
+      "region": "Region"
+    },
+    "tagsLabel": "Tags"
   },
   "section": {
     "count_one": "issue",

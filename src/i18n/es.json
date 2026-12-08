@@ -39,6 +39,8 @@
     "argentina": "Argentina",
     "chile": "Chile",
     "mexico": "México",
+    "uruguay": "Uruguay",
+    "colombia": "Colombia",
     "otros": "otros"
   },
   "chips": {
@@ -65,7 +67,12 @@
     "next": "Siguiente",
     "noNext": "aún no hay número más reciente",
     "noPrev": "este es el primer número",
-    "thisPage": "Esta página"
+    "thisPage": "Esta página",
+    "blocks": {
+      "paraguay": "Paraguay",
+      "region": "Región"
+    },
+    "tagsLabel": "Etiquetas"
   },
   "section": {
     "count_one": "número",

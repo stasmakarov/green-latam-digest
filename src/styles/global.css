@@ -249,3 +249,4 @@ h1 { font-size: 3rem; line-height: 1.05; }
   .brand { flex: 1 1 auto; }
   .brand .tagline { font-size: 0.85rem; white-space: normal; overflow: visible; text-overflow: unset; }
 }
+.news .tag-country { background: var(--c-accent-soft); border-color: transparent; font-weight: 600; }

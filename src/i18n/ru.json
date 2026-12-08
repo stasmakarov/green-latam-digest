@@ -39,6 +39,8 @@
     "argentina": "Аргентина",
     "chile": "Чили",
     "mexico": "Мексика",
+    "uruguay": "Уругвай",
+    "colombia": "Колумбия",
     "otros": "другие"
   },
   "chips": {
@@ -65,7 +67,12 @@
     "next": "Следующий",
     "noNext": "более свежего выпуска пока нет",
     "noPrev": "это первый выпуск",
-    "thisPage": "Эта страница"
+    "thisPage": "Эта страница",
+    "blocks": {
+      "paraguay": "Парагвай",
+      "region": "Регион"
+    },
+    "tagsLabel": "Теги"
   },
   "section": {
     "count_one": "выпуск",
